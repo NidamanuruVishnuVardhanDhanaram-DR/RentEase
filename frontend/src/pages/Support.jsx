@@ -59,7 +59,7 @@ export default function Support({ onRequireAuth }) {
       <h1>Maintenance &amp; support</h1>
       <p className="sub">Every active rental includes free servicing and replacement support within a 48-hour SLA.</p>
 
-      <div style={{ display: 'grid', gap: 18, gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', marginBottom: 40, alignItems: 'start' }}>
+      <div className="grid-2" style={{ marginBottom: 40, alignItems: 'start' }}>
         <form className="card" onSubmit={submitTicket}>
           <h3>Raise a service ticket</h3>
           <label className="f" htmlFor="v2-ms-ord">Active rental order</label>

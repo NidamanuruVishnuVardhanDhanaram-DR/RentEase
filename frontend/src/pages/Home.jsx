@@ -102,7 +102,7 @@ export default function Home({ onOpenLocation }) {
                   ))}
                 </div>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 10, flex: '1 1 320px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 145px), 1fr))', gap: 10, flex: '1 1 280px' }}>
                 <div className="kpi">
                   <div className="lbl">Furnished Flat</div>
                   <div className="num" style={{ color: 'var(--muted)', textDecoration: 'line-through', fontSize: '1.2rem' }}>{fmt(calc.furnishedRent)}</div>
@@ -303,15 +303,15 @@ export default function Home({ onOpenLocation }) {
                 if (!p) return null
                 const alternatives = products.filter(x => x.id !== pid && x.stock > 0 && x.category === p.category)
                 return (
-                  <div key={`${pid}-${idx}`} className="bag-item" style={{ justifyContent: 'space-between' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div key={`${pid}-${idx}`} className="bag-item bundle-cust-item">
+                    <div className="bundle-cust-item__info">
                       <img src={p.img} alt={p.name} onError={imgFallback(p.sub, p.category)} />
-                      <div>
+                      <div style={{ minWidth: 0 }}>
                         <div style={{ fontWeight: 700, fontSize: '.85rem' }}>{p.name}</div>
                         <div style={{ fontSize: '.74rem', color: 'var(--muted)' }}>{fmt(tenurePrice(p.rent, 12))}/mo · {p.city}</div>
                       </div>
                     </div>
-                    <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                    <div className="bundle-cust-item__actions">
                       {alternatives.length > 0 && (
                         <select
                           aria-label="Swap item"

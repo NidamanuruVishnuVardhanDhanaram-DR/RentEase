@@ -277,7 +277,7 @@ function Header({ onOpenAuth, onOpenBag, onOpenLocation }) {
       <div className="top-strip">
         <div className="container top-strip__row">
           <span>Serving {city} ({locality}) · Digital KYC in minutes · 48h Maintenance SLA</span>
-          <span>Free intra &amp; inter-city relocation · 100% refundable deposit</span>
+          <span className="top-strip__secondary">Free intra &amp; inter-city relocation · 100% refundable deposit</span>
         </div>
       </div>
 
