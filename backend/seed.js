@@ -1,0 +1,152 @@
+import { hashPassword } from './auth.js'
+
+const DEMO_HASH = hashPassword('demo1234')
+
+export function createSeedData() {
+  return {
+    areas: ['Delhi', 'Bengaluru', 'Mumbai', 'Pune'],
+    stores: [
+      { id: 'ST-DEL-1', city: 'Delhi', area: 'Saket & Hauz Khas', address: 'District Centre, Saket, New Delhi 110017', eta: '2–3 days', timing: '10am – 8pm' },
+      { id: 'ST-DEL-2', city: 'Delhi', area: 'Rajender Nagar & Karol Bagh', address: 'Bada Bazar Marg, Old Rajender Nagar 110060', eta: '2–4 days', timing: '10am – 8pm' },
+      { id: 'ST-DEL-3', city: 'Delhi', area: 'Dwarka & Janakpuri', address: 'Sector 12 Market, Dwarka, New Delhi 110075', eta: '3–4 days', timing: '10am – 8pm' },
+      { id: 'ST-DEL-4', city: 'Delhi', area: 'Lajpat Nagar & Noida Link', address: 'Central Market, Lajpat Nagar II 110024', eta: '2–3 days', timing: '10am – 8pm' },
+      { id: 'ST-DEL-5', city: 'Delhi', area: 'Rohini & Pitampura', address: 'Sector 8 Rohini Hub, New Delhi 110085', eta: '3–5 days', timing: '10am – 8pm' },
+      { id: 'ST-BLR-1', city: 'Bengaluru', area: 'Indiranagar & Koramangala', address: '100 Feet Rd, Indiranagar, Bengaluru 560038', eta: '2–3 days', timing: '10am – 8pm' },
+      { id: 'ST-MUM-1', city: 'Mumbai', area: 'Andheri West & Bandra', address: 'Link Road, Andheri West, Mumbai 400053', eta: '2–4 days', timing: '10am – 8pm' },
+      { id: 'ST-PUN-1', city: 'Pune', area: 'Kothrud & Baner', address: 'Paud Road, Kothrud, Pune 411038', eta: '2–4 days', timing: '10am – 8pm' },
+    ],
+    products: [
+      {
+        id: 'F-101', slug: 'aurora-3-seater-sofa', name: 'Aurora 3-Seater Fabric Sofa',
+        category: 'Furniture', sub: 'Sofas', img: '/images/sofa.jpg', badge: 'Popular', deliveryDays: '2–4 days',
+        rent: 899, deposit: 1500, tenures: [3, 6, 12, 24], city: 'Delhi', stock: 9,
+        rating: 4.6, reviews: 214, brand: 'Wakefit',
+        specs: ['Premium stain-resistant weave', 'Seats 3 adults comfortably', 'Free 48h maintenance & relocation'],
+      },
+      {
+        id: 'F-102', slug: 'compact-single-bed', name: 'Compact Single Bed + Mattress',
+        category: 'Furniture', sub: 'Beds', img: '/images/bed.jpg', badge: 'Popular', deliveryDays: '2–4 days',
+        rent: 549, deposit: 900, tenures: [3, 6, 12, 24], city: 'Delhi', stock: 12,
+        rating: 4.5, reviews: 198, brand: 'Sleepwell',
+        specs: ['36" × 75" solid frame', '4-inch orthopedic foam mattress', 'Free doorstep assembly'],
+      },
+      {
+        id: 'F-103', slug: 'urban-study-table', name: 'Urban Study Table with Drawer',
+        category: 'Furniture', sub: 'Tables', img: '/images/studytable.jpg', badge: 'Price Drop', deliveryDays: '2–3 days',
+        rent: 329, deposit: 500, tenures: [3, 6, 12, 24], city: 'Delhi', stock: 14,
+        rating: 4.4, reviews: 142, brand: 'Nilkamal',
+        specs: ['Engineered wood top', 'Lockable side drawer', 'Cable pass-through slot'],
+      },
+      {
+        id: 'F-104', slug: 'nordic-dining-set', name: 'Nordic 4-Seater Dining Set',
+        category: 'Furniture', sub: 'Tables', img: '/images/dining.jpg', badge: 'Popular', deliveryDays: '3–5 days',
+        rent: 749, deposit: 1200, tenures: [3, 6, 12, 24], city: 'Pune', stock: 6,
+        rating: 4.5, reviews: 78, brand: 'Woodness',
+        specs: ['Table + 4 cushioned chairs', 'Solid rubberwood legs', 'Stain-resistant finish'],
+      },
+      {
+        id: 'F-105', slug: 'foldable-wardrobe', name: 'Foldable Wardrobe (6 Shelves)',
+        category: 'Furniture', sub: 'Storage', img: '/images/wardrobe.jpg', badge: 'New', deliveryDays: '2–4 days',
+        rent: 289, deposit: 450, tenures: [3, 6, 12], city: 'Delhi', stock: 10,
+        rating: 4.2, reviews: 133, brand: 'Furlenko',
+        specs: ['6 shelves + hanging rail', 'Washable dust cover', 'Tool-free setup'],
+      },
+      {
+        id: 'F-106', slug: 'ergo-work-chair', name: 'Ergo Work Chair (Mesh Back)',
+        category: 'Furniture', sub: 'Seating', img: '/images/chair.jpg', badge: 'Price Drop', deliveryDays: '2–3 days',
+        rent: 249, deposit: 400, tenures: [3, 6, 12, 24], city: 'Bengaluru', stock: 15,
+        rating: 4.5, reviews: 184, brand: 'Green Soul',
+        specs: ['Breathable mesh back', 'Adjustable lumbar support', 'Hydraulic height lock'],
+      },
+      {
+        id: 'A-201', slug: '190l-direct-cool-fridge', name: '190L Direct Cool Refrigerator',
+        category: 'Appliances', sub: 'Refrigerators', img: '/images/fridge.jpg', badge: 'Popular', deliveryDays: '2–4 days',
+        rent: 699, deposit: 1500, tenures: [3, 6, 12, 24], city: 'Delhi', stock: 8,
+        rating: 4.6, reviews: 165, brand: 'Whirlpool',
+        specs: ['190L capacity', '3-star energy rating', 'Toughened glass shelves'],
+      },
+      {
+        id: 'A-202', slug: '65kg-washing-machine', name: '6.5kg Fully Automatic Washing Machine',
+        category: 'Appliances', sub: 'Washing Machines', img: '/images/washing.jpg', badge: 'Popular', deliveryDays: '3–5 days',
+        rent: 649, deposit: 1200, tenures: [3, 6, 12, 24], city: 'Bengaluru', stock: 7,
+        rating: 4.6, reviews: 178, brand: 'Samsung',
+        specs: ['6.5kg top load', '5-star energy efficiency', 'Quick-wash & soak modes'],
+      },
+      {
+        id: 'A-203', slug: '43-inch-smart-tv', name: '43" Smart LED TV (4K UHD)',
+        category: 'Appliances', sub: 'TVs', img: '/images/tv.jpg', badge: 'Popular', deliveryDays: '2–4 days',
+        rent: 749, deposit: 2000, tenures: [3, 6, 12, 24], city: 'Mumbai', stock: 5,
+        rating: 4.7, reviews: 202, brand: 'Xiaomi',
+        specs: ['43" 4K HDR panel', 'Smart Android TV OS', 'Dual-band Wi-Fi + 3 HDMI'],
+      },
+      {
+        id: 'A-204', slug: '15-ton-split-ac', name: '1.5-Ton Split Inverter AC',
+        category: 'Appliances', sub: 'Air Conditioners', img: '/images/ac.jpg', badge: 'New', deliveryDays: '3–5 days',
+        rent: 1499, deposit: 3000, tenures: [6, 12, 24], city: 'Delhi', stock: 6,
+        rating: 4.6, reviews: 118, brand: 'Daikin',
+        specs: ['1.5-ton inverter compressor', 'Delhi NCR peak-summer cooling', 'Standard install included'],
+      },
+      {
+        id: 'A-205', slug: 'convection-microwave', name: '28L Convection Microwave Oven',
+        category: 'Appliances', sub: 'Microwaves', img: '/images/microwave.jpg', badge: 'Price Drop', deliveryDays: '2–4 days',
+        rent: 399, deposit: 800, tenures: [3, 6, 12], city: 'Pune', stock: 10,
+        rating: 4.2, reviews: 89, brand: 'LG',
+        specs: ['28L convection + grill', 'Auto-cook menus', 'Child safety lock'],
+      },
+      {
+        id: 'A-206', slug: 'ro-uv-purifier', name: 'Tower Water Purifier (RO+UV+HEPA)',
+        category: 'Appliances', sub: 'Purifiers', img: '/images/purifier.jpg', badge: 'Popular', deliveryDays: '2–3 days',
+        rent: 299, deposit: 500, tenures: [3, 6, 12, 24], city: 'Delhi', stock: 14,
+        rating: 4.5, reviews: 152, brand: 'Kent',
+        specs: ['RO + UV + TDS controller', '8L detachable tank', 'Free quarterly filter swap'],
+      },
+    ],
+    bundles: [
+      { id: 'BND-1', name: 'Delhi 1 BHK Lite Pack', persona: 'New City Movers', desc: 'Single bed + wardrobe + 190L fridge', items: ['F-102', 'F-105', 'A-201'], baseRent: 1490, deposit: 2700, tenure: 12 },
+      { id: 'BND-2', name: 'Student Studio Starter', persona: 'Students & Interns', desc: 'Single bed + study table + ergonomic chair', items: ['F-102', 'F-103', 'F-106'], baseRent: 1050, deposit: 1800, tenure: 12 },
+      { id: 'BND-3', name: 'WFH Pro Living', persona: 'Remote Professionals', desc: '3-seater sofa + study table + work chair', items: ['F-101', 'F-103', 'F-106'], baseRent: 1390, deposit: 2400, tenure: 12 },
+      { id: 'BND-4', name: 'Delhi Climate & Home Pack', persona: 'Shared Flats', desc: '1.5-Ton AC + water purifier + 190L fridge', items: ['A-204', 'A-206', 'A-201'], baseRent: 2390, deposit: 4800, tenure: 12 },
+    ],
+    users: [
+      { id: 'U1001', name: 'Ananya Sharma', email: 'ananya@rentease.demo', phone: '+91 98450 11223', city: 'Delhi', role: 'Customer', kycStatus: 'Verified', joined: '2026-02-14', status: 'Active', orders: 2, mrr: 1548, passwordHash: DEMO_HASH },
+      { id: 'U1002', name: 'Rohit Verma', email: 'rohit@rentease.demo', phone: '+91 98201 44556', city: 'Mumbai', role: 'Customer', kycStatus: 'Verified', joined: '2026-03-02', status: 'Active', orders: 1, mrr: 898, passwordHash: DEMO_HASH },
+      { id: 'U1003', name: 'Meera Iyer', email: 'meera@rentease.demo', phone: '+91 98220 77889', city: 'Pune', role: 'Customer', kycStatus: 'Verified', joined: '2026-04-19', status: 'Active', orders: 1, mrr: 1148, passwordHash: DEMO_HASH },
+      { id: 'U1004', name: 'Karthik Reddy', email: 'karthik@rentease.demo', phone: '+91 99001 33445', city: 'Bengaluru', role: 'Customer', kycStatus: 'Not Submitted', joined: '2026-05-07', status: 'Active', orders: 1, mrr: 549, passwordHash: DEMO_HASH },
+      { id: 'U1005', name: 'Sneha Kulkarni', email: 'sneha@rentease.demo', phone: '+91 97654 22110', city: 'Pune', role: 'Customer', kycStatus: 'Verified', joined: '2026-06-21', status: 'Paused', orders: 1, mrr: 0, passwordHash: DEMO_HASH },
+      { id: 'U9001', name: 'Aarav Mehta', email: 'admin@rentease.demo', phone: '+91 98111 00001', city: 'Delhi', role: 'Admin', kycStatus: 'Verified', joined: '2026-01-10', status: 'Active', orders: 0, mrr: 0, passwordHash: DEMO_HASH },
+    ],
+    orders: [
+      { id: 'ORD-7841', userId: 'U1001', items: [{ pid: 'F-101', tenure: 6, qty: 1 }, { pid: 'A-201', tenure: 6, qty: 1 }], tenure: 6, monthly: 1598, deposit: 3000, damageShield: true, status: 'Active', deliveryStatus: 'Delivered', deliverySlot: '9am–1pm', paymentMethod: 'UPI AutoPay', placed: '2026-10-02', deliveryDate: '2026-10-05', address: 'Saket District Centre, New Delhi 110017', nextRentDate: '2027-01-05' },
+      { id: 'ORD-7855', userId: 'U1002', items: [{ pid: 'A-203', tenure: 12, qty: 1 }, { pid: 'F-106', tenure: 12, qty: 1 }], tenure: 12, monthly: 898, deposit: 2400, damageShield: false, status: 'Active', deliveryStatus: 'Delivered', deliverySlot: '1pm–5pm', paymentMethod: 'Card Auto-pay', placed: '2026-10-18', deliveryDate: '2026-10-21', address: 'Andheri West, Mumbai 400053', nextRentDate: '2027-01-21' },
+      { id: 'ORD-7869', userId: 'U1003', items: [{ pid: 'F-104', tenure: 6, qty: 1 }, { pid: 'A-205', tenure: 6, qty: 1 }], tenure: 6, monthly: 1148, deposit: 2000, damageShield: false, status: 'Active', deliveryStatus: 'Delivered', deliverySlot: '9am–1pm', paymentMethod: 'UPI AutoPay', placed: '2026-11-01', deliveryDate: '2026-11-04', address: 'Kothrud, Pune 411038', nextRentDate: '2027-01-04' },
+      { id: 'ORD-7873', userId: 'U1004', items: [{ pid: 'F-102', tenure: 3, qty: 1 }], tenure: 3, monthly: 549, deposit: 900, damageShield: false, status: 'Active', deliveryStatus: 'Out for Delivery', deliverySlot: '5pm–8pm', paymentMethod: 'Pay on Delivery', placed: '2026-11-12', deliveryDate: '2026-11-15', address: 'HSR Layout, Bengaluru 560102', nextRentDate: '2027-01-15' },
+      { id: 'ORD-7832', userId: 'U1001', items: [{ pid: 'F-103', tenure: 3, qty: 1 }, { pid: 'A-206', tenure: 3, qty: 1 }], tenure: 3, monthly: 628, deposit: 1000, damageShield: false, status: 'Returned', deliveryStatus: 'Delivered', deliverySlot: '9am–1pm', paymentMethod: 'UPI AutoPay', placed: '2026-04-02', deliveryDate: '2026-04-05', address: 'Lajpat Nagar II, New Delhi 110024', nextRentDate: '—' },
+      { id: 'ORD-7838', userId: 'U1005', items: [{ pid: 'A-201', tenure: 3, qty: 1 }], tenure: 3, monthly: 699, deposit: 1500, damageShield: false, status: 'Returned', deliveryStatus: 'Delivered', deliverySlot: '1pm–5pm', paymentMethod: 'Card Auto-pay', placed: '2026-05-08', deliveryDate: '2026-05-11', address: 'Baner, Pune 411045', nextRentDate: '—' },
+    ],
+    maintenance: [
+      { id: 'MR-102', orderId: 'ORD-7841', userId: 'U1001', productId: 'A-201', category: 'Repair', issue: 'Thermostat cooling check', raised: '2026-11-28', status: 'Open', vendor: 'DelhiNCR Care', resolvedOn: '—' },
+      { id: 'MR-101', orderId: 'ORD-7855', userId: 'U1002', productId: 'A-203', category: 'Repair', issue: 'No display on HDMI-2 port', raised: '2026-11-24', status: 'In Progress', vendor: 'BrightFix', resolvedOn: '—' },
+      { id: 'MR-099', orderId: 'ORD-7869', userId: 'U1003', productId: 'A-205', category: 'Repair', issue: 'Turntable motor stopped', raised: '2026-11-19', status: 'Resolved', vendor: 'PuneApplianceCare', resolvedOn: '2026-11-21' },
+      { id: 'MR-097', orderId: 'ORD-7838', userId: 'U1005', productId: 'A-201', category: 'Repair', issue: 'Cooling fluctuation in freezer', raised: '2026-07-02', status: 'Resolved', vendor: 'PuneApplianceCare', resolvedOn: '2026-07-03' },
+    ],
+    returns: [
+      { id: 'RT-231', orderId: 'ORD-7832', productIds: ['F-103', 'A-206'], pickup: '2026-07-05', condition: 'Good', damage: 'None', deduction: 0, depositAction: 'Fully refunded (₹1,000)', claim: '—', status: 'Completed' },
+      { id: 'RT-235', orderId: 'ORD-7838', productIds: ['A-201'], pickup: '2026-08-11', condition: 'Minor wear', damage: 'Dented door panel', deduction: 300, depositAction: '₹300 deducted (₹1,200 refunded)', claim: 'CLM-0082 (closed)', status: 'Completed' },
+    ],
+    vendors: [
+      { id: 'V-01', name: 'DelhiNCR Care', skillType: 'AC, Purifier & Appliance AMC', services: 'Split AC, RO purifier, refrigerator servicing across Delhi NCR', productList: 'A-201, A-204, A-206 pool', pricing: '₹350/visit · ₹1,750/mo AMC', city: 'Delhi', rating: 4.6 },
+      { id: 'V-02', name: 'CityCare Services', skillType: 'Appliance Repair & AMC', services: 'Washing machine, refrigerator, microwave', productList: 'A-201–A-206 pool', pricing: '₹350/visit · ₹1,800/mo AMC', city: 'Bengaluru', rating: 4.5 },
+      { id: 'V-03', name: 'BrightFix', skillType: 'Electronics & TV Repair', services: 'LED TV, speakers, remote pairing', productList: 'A-203 pool', pricing: '₹400/visit · ₹1,500/mo AMC', city: 'Mumbai', rating: 4.3 },
+      { id: 'V-04', name: 'PuneApplianceCare', skillType: 'Appliance Repair & AMC', services: 'Microwave, purifier, AC servicing', productList: 'A-204–A-206 pool', pricing: '₹320/visit · ₹1,650/mo AMC', city: 'Pune', rating: 4.4 },
+      { id: 'V-05', name: 'ShiftMate Logistics', skillType: 'Delivery & Relocation', services: '48–72h delivery, free inter/intra-city relocation moves', productList: 'All SKUs (last mile)', pricing: '₹450/trip · ₹950/inter-city move', city: 'All cities', rating: 4.4 },
+    ],
+    trend: [
+      { m: 'Jul', rentals: 128, mrr: 318 },
+      { m: 'Aug', rentals: 141, mrr: 345 },
+      { m: 'Sep', rentals: 156, mrr: 372 },
+      { m: 'Oct', rentals: 172, mrr: 401 },
+      { m: 'Nov', rentals: 188, mrr: 427 },
+      { m: 'Dec', rentals: 197, mrr: 441 },
+    ],
+  }
+}
